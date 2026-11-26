@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI course: pick a day</title>
+<meta name="description" content="Pick the days that work for you for the beginner AI course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:#fffaf6;--ink:#17120f;--mut:#6d625b;--card:#fff;--line:#eadfd6;
+--coral:#ff6b4a;--coralInk:#1a0c07;--blue:#2b4bff;--blueBg:#e8ecff;--maybe:#fff1c9;--maybeInk:#6b4e00}
+@media(prefers-color-scheme:dark){:root{--bg:#14110f;--ink:#f6efe9;--mut:#b3a69c;--card:#201b18;--line:#3a312b;--blue:#8ea0ff;--blueBg:#232a52;--maybe:#4a3d12;--maybeInk:#ffe08a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+header.band{background:var(--coral);color:var(--coralInk);padding-bottom:clamp(36px,5vw,72px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.tag{font-weight:600;font-size:14px;background:var(--coralInk);color:var(--coral);padding:6px 12px;border-radius:99px}
+.lang{display:flex;border:2px solid var(--coralInk);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--coralInk);font:600 14px Inter,sans-serif;padding:0 16px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--coralInk);color:var(--coral)}
+h1{font:800 clamp(30px,5.5vw,48px)/1.08 Syne,sans-serif;margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(24px,3.4vw,32px)/1.1 Syne,sans-serif;margin:0 0 8px}
+.lead{font-size:17px;max-width:64ch;margin:0 0 10px}
+.sign{font-weight:600;margin:0}
+main .band{padding-top:clamp(24px,3vw,40px)}
+label.f{display:block;font-weight:600;margin:0 0 6px}
+input,textarea{font:16px Inter,sans-serif;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 16px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:8px 0 20px}
+.tk{position:relative;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);border:2px dashed var(--line);border-radius:16px;padding:16px 18px 14px;min-height:112px;font:inherit;transition:transform .15s}
+.tk:active{transform:scale(.98)}
+.tk .d{font:700 22px/1.1 Syne,sans-serif;display:block}
+.tk .w{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.tk .t{font-weight:600;font-size:17px;display:block;margin-top:8px;white-space:nowrap}
+.tk .st{position:absolute;right:12px;top:12px;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;border:2px solid currentColor;transform:rotate(6deg)}
+.tk[data-s=yes]{border:2px solid var(--blue);background:var(--blueBg)}
+.tk[data-s=yes] .st{color:var(--blue)}
+.tk[data-s=maybe]{border:2px solid var(--maybeInk);background:var(--maybe)}
+.tk[data-s=maybe] .st{color:var(--maybeInk)}
+.tk[data-s=none] .st{display:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{font-weight:500}.msg.ok{color:var(--blue)}
+.note{background:var(--maybe);color:var(--maybeInk);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:24px;color:var(--mut);text-align:center}
+section.res{border-top:2px solid var(--line)}
+.best{background:var(--blueBg);border-radius:16px;padding:16px 18px;margin:12px 0 20px}
+.best b{font:700 22px/1.2 Syne,sans-serif;display:block}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.rl li{display:grid;gap:6px}
+.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rh span:last-child{color:var(--mut);white-space:nowrap}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i+i{background:var(--maybeInk);opacity:.55}
+.who{font-size:14px;color:var(--mut)}.who em{font-style:italic}
+.people{font-size:15px;color:var(--mut);margin:16px 0 0}
+textarea.copy{min-height:140px;margin-top:10px;font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.tk{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top"><span class="tag" id="tag"></span>
+    <div class="lang" role="group" aria-label="Language"><button id="lEN" type="button">English</button><button id="lES" type="button">Español</button></div></div>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead1"></p>
+  <p class="lead" id="lead2"></p>
+  <p class="sign" id="sign"></p>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <form id="form">
+    <label class="f" for="name" id="lName"></label>
+    <input id="name" autocomplete="name" maxlength="60">
+    <p class="hint" id="hName"></p>
+    <h2 id="hSlots"></h2>
+    <p class="hint" id="hTap"></p>
+    <div class="tickets" id="tickets"></div>
+    <label class="f" for="comment" id="lNote"></label>
+    <textarea id="comment" rows="2" maxlength="300"></textarea>
+    <div class="note" id="fallback" hidden></div>
+    <div class="row"><button class="btn" id="save" type="submit"></button><button class="btn alt" id="copyMine" type="button" hidden></button><span class="msg" id="msg" role="status"></span></div>
+    <textarea class="copy" id="copyBox" readonly hidden></textarea>
+  </form>
+</div></section>
+<section class="band res"><div class="wrap">
+  <h2 id="hRes"></h2>
+  <div id="results"></div>
+  <div class="row"><button class="btn alt sm" id="copySum" type="button"></button><button class="btn alt sm" id="refresh" type="button"></button><span class="msg" id="msg2" role="status"></span></div>
+  <textarea class="copy" id="copyBox2" readonly hidden></textarea>
+</div></section>
+</main>
+<script>
+{
+/* ===== SETTINGS: edit these ===== */
+// Paste your Google Apps Script web app URL here (ends with /exec).
+const SCRIPT_URL = "";
+// The days people can pick. Each session lasts 2 hours.
+const SLOTS = [
+  {id:"d1", date:"2026-12-01", time:"19:00"},
+  {id:"d2", date:"2026-12-02", time:"19:00"},
+  {id:"d3", date:"2026-12-05", time:"10:00"},
+  {id:"d4", date:"2026-12-05", time:"13:00"}
+];
+const DURATION_H = 2;
+/* ================================ */
+const T={
+en:{tag:"Free beginner course · in English",title:"AI for beginners: the basics and building your own product",
+lead1:"In this beginner course you'll learn the basics of using AI: how to talk to AI assistants, which tools to use for what, and how to get useful results in everyday work. Then we'll go step by step through creating your own product, such as an app, a website or a bot, with the help of AI.",
+lead2:"No coding experience is needed, just a laptop. The course is in English and lasts 2 hours. Please mark every day that works for you, and I'll choose the date that suits most people.",
+sign:"— Anna",lName:"Your name",hName:"So I know who is coming.",hSlots:"When can you come?",
+hTap:"Tap a ticket: once = works for me, twice = maybe, three times = remove.",lNote:"Anything else? (optional)",
+save:"Send my answer",update:"Update my answer",saved:"Saved. Thank you!",needName:"Type your name first.",needPick:"Pick at least one day (or a maybe).",
+yes:"I'm in",maybe:"Maybe",err:"Couldn't save. Try again in a moment, or use \"Copy my answer\".",sending:"Sending…",
+fb:"Answers can't be saved here yet. Please tap \"Copy my answer\" and send it to Anna in WhatsApp or Telegram.",
+copyMine:"Copy my answer",copied:"Copied!",copyFail:"Select the text below and copy it.",
+hRes:"Results so far",none:"No answers yet.",best:"Best day so far",loading:"Loading results…",loadErr:"Couldn't load the results right now.",
+resp:n=>n===1?"1 answer so far":n+" answers so far",cnt:(y,m)=>y+" in"+(m?" · "+m+" maybe":""),
+names:"Who answered: ",copySum:"Copy summary",refresh:"Refresh",
+sumHead:"AI course poll — results",mine:"My answer for the AI course"},
+es:{tag:"Curso gratis para principiantes · en inglés",title:"IA para principiantes: lo básico y cómo crear tu propio producto",
+lead1:"En este curso para principiantes aprenderás lo básico del uso de la IA: cómo hablar con asistentes de IA, qué herramientas usar para cada cosa y cómo obtener buenos resultados en el día a día. Después veremos paso a paso cómo crear tu propio producto, como una app, una web o un bot, con la ayuda de la IA.",
+lead2:"No hace falta saber programar, solo un portátil. El curso es en inglés y dura 2 horas. Marca todos los días que te vengan bien y elegiré la fecha que mejor le venga a la mayoría.",
+sign:"— Anna",lName:"Tu nombre",hName:"Para saber quién viene.",hSlots:"¿Cuándo puedes venir?",
+hTap:"Toca un ticket: una vez = me viene bien, dos = quizás, tres = quitar.",lNote:"¿Algo más? (opcional)",
+save:"Enviar mi respuesta",update:"Actualizar mi respuesta",saved:"Guardado. ¡Gracias!",needName:"Primero escribe tu nombre.",needPick:"Elige al menos un día (o un quizás).",
+yes:"Me apunto",maybe:"Quizás",err:"No se pudo guardar. Inténtalo de nuevo o usa \"Copiar mi respuesta\".",sending:"Enviando…",
+fb:"Todavía no se pueden guardar respuestas aquí. Pulsa \"Copiar mi respuesta\" y envíasela a Anna por WhatsApp o Telegram.",
+copyMine:"Copiar mi respuesta",copied:"¡Copiado!",copyFail:"Selecciona el texto de abajo y cópialo.",
+hRes:"Resultados hasta ahora",none:"Aún no hay respuestas.",best:"Mejor día por ahora",loading:"Cargando resultados…",loadErr:"No se pudieron cargar los resultados ahora.",
+resp:n=>n===1?"1 respuesta":n+" respuestas",cnt:(y,m)=>y+" sí"+(m?" · "+m+" quizás":""),
+names:"Han respondido: ",copySum:"Copiar resumen",refresh:"Actualizar",
+sumHead:"Encuesta del curso de IA — resultados",mine:"Mi respuesta para el curso de IA"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get("pollLang")==="es"?"es":"en";
+let myId=store.get("pollId");if(!myId){myId="u"+Math.random().toString(36).slice(2)+Date.now().toString(36);store.set("pollId",myId)}
+let picks={},votes=[],loaded=false,loadFailed=false,saving=false,mineSent=store.get("pollSent")==="1";
+try{const d=JSON.parse(store.get("pollDraft")||"null");if(d){picks=d.picks||{};$("name").value=d.name||"";$("comment").value=d.note||""}}catch(e){}
+const online=!!SCRIPT_URL;
+const t=k=>T[lang][k];
+const pad=n=>String(n).padStart(2,"0");
+const endOf=tm=>{const[h,m]=tm.split(":").map(Number);return pad((h+DURATION_H)%24)+":"+pad(m||0)};
+function fmt(s){const d=new Date(s.date+"T"+s.time);const L=lang==="es"?"es-ES":"en-GB";
+return{d:new Intl.DateTimeFormat(L,{day:"numeric",month:"long"}).format(d),w:new Intl.DateTimeFormat(L,{weekday:"long"}).format(d),t:s.time+"–"+endOf(s.time)}}
+const label=s=>{const f=fmt(s);return f.w+", "+f.d+" · "+f.t};
+const slots=SLOTS.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+function saveDraft(){store.set("pollDraft",JSON.stringify({picks,name:$("name").value,note:$("comment").value}))}
+function texts(){document.documentElement.lang=lang;
+["tag","title","lead1","lead2","sign","lName","hName","hSlots","hTap","lNote","hRes","copySum","refresh","copyMine"].forEach(k=>$(k).textContent=t(k));
+$("lEN").setAttribute("aria-pressed",lang==="en");$("lES").setAttribute("aria-pressed",lang==="es");
+$("fallback").textContent=t("fb");$("save").textContent=saving?t("sending"):mineSent?t("update"):t("save")}
+function renderTickets(){$("tickets").innerHTML=slots.map(s=>{const f=fmt(s),st=picks[s.id]||"none";
+return '<button type="button" class="tk" data-id="'+esc(s.id)+'" data-s="'+st+'" aria-pressed="'+(st!=="none")+'"><span class="st">'+esc(st==="yes"?t("yes"):st==="maybe"?t("maybe"):"")+'</span><span class="d">'+esc(f.d)+'</span><span class="w">'+esc(f.w)+'</span><span class="t">'+esc(f.t)+'</span></button>'}).join("")}
+function stats(){const ok=votes.filter(v=>v&&v.picks&&typeof v.picks==="object");
+return{n:ok.length,rows:slots.map(s=>{const y=[],m=[];ok.forEach(v=>{const p=v.picks[s.id];if(p==="yes")y.push(v.name||"?");else if(p==="maybe")m.push(v.name||"?")});return{s,y,m,score:y.length+m.length/2}})}}
+function renderResults(){const el=$("results");
+if(!online){el.innerHTML='<div class="empty">'+esc(t("none"))+'</div>';return}
+if(!loaded){el.innerHTML='<div class="empty">'+esc(loadFailed?t("loadErr"):t("loading"))+'</div>';return}
+const{n,rows}=stats();
+if(!n){el.innerHTML='<div class="empty">'+esc(t("none"))+'</div>';return}
+const r=rows.slice().sort((a,b)=>b.score-a.score),top=r[0];
+let h='<p class="hint">'+esc(t("resp")(n))+'</p>';
+if(top&&top.score>0)h+='<div class="best">'+esc(t("best"))+'<b>'+esc(label(top.s))+'</b>'+esc(t("cnt")(top.y.length,top.m.length))+'</div>';
+h+='<ul class="rl">'+r.map(x=>'<li><div class="rh"><span>'+esc(label(x.s))+'</span><span>'+esc(t("cnt")(x.y.length,x.m.length))+'</span></div><div class="bar"><i style="width:'+(x.y.length/n*100)+'%"></i><i style="width:'+(x.m.length/n*100)+'%"></i></div>'+
+((x.y.length||x.m.length)?'<div class="who">'+esc(x.y.join(", "))+(x.m.length?(x.y.length?" · ":"")+'<em>'+esc(x.m.join(", "))+' ('+esc(t("maybe").toLowerCase())+')</em>':"")+'</div>':"")+'</li>').join("")+'</ul>';
+h+='<p class="people">'+esc(t("names"))+esc(votes.map(v=>v.name||"?").join(", "))+'</p>';
+el.innerHTML=h}
+function render(){texts();renderTickets();renderResults();
+$("fallback").hidden=online;$("copyMine").hidden=online;$("save").hidden=!online;$("save").disabled=saving;$("refresh").hidden=!online}
+function setLang(l){lang=l;store.set("pollLang",l);render()}
+$("lEN").onclick=()=>setLang("en");$("lES").onclick=()=>setLang("es");
+$("tickets").addEventListener("click",e=>{const b=e.target.closest(".tk");if(!b)return;const id=b.dataset.id,c=picks[id];
+if(!c)picks[id]="yes";else if(c==="yes")picks[id]="maybe";else delete picks[id];$("msg").textContent="";saveDraft();renderTickets()});
+["name","comment"].forEach(i=>$(i).addEventListener("input",saveDraft));
+function myText(){return t("mine")+"\n"+$("name").value.trim()+"\n"+slots.filter(s=>picks[s.id]).map(s=>"- "+label(s)+": "+(picks[s.id]==="yes"?t("yes"):t("maybe"))).join("\n")+($("comment").value.trim()?"\n"+$("comment").value.trim():"")}
+function sumText(){const{n,rows}=stats();return t("sumHead")+" ("+t("resp")(n)+")\n"+rows.slice().sort((a,b)=>b.score-a.score).map(x=>"- "+label(x.s)+": "+t("cnt")(x.y.length,x.m.length)+(x.y.length?" ["+x.y.join(", ")+"]":"")+(x.m.length?" ("+t("maybe")+": "+x.m.join(", ")+")":"")).join("\n")}
+async function copy(txt,msgId,boxId){try{await navigator.clipboard.writeText(txt);$(msgId).textContent=t("copied");$(boxId).hidden=true}catch(e){$(boxId).value=txt;$(boxId).hidden=false;$(msgId).textContent=t("copyFail");$(boxId).select()}}
+$("copyMine").onclick=()=>{const m=$("msg");if(!$("name").value.trim()){m.textContent=t("needName");$("name").focus();return}copy(myText(),"msg","copyBox")};
+$("copySum").onclick=()=>copy(online?sumText():myText(),"msg2","copyBox2");
+async function load(){if(!online)return;loadFailed=false;
+try{const r=await fetch(SCRIPT_URL+"?t="+Date.now());const j=await r.json();votes=Array.isArray(j.votes)?j.votes:[];loaded=true}
+catch(e){loadFailed=true}renderResults()}
+$("refresh").onclick=load;
+$("form").addEventListener("submit",async e=>{e.preventDefault();const m=$("msg");m.className="msg";
+const name=$("name").value.trim();if(!name){m.textContent=t("needName");$("name").focus();return}
+if(!Object.keys(picks).length){m.textContent=t("needPick");return}
+if(!online)return;
+saving=true;render();
+const body={id:myId,name,picks:{...picks},note:$("comment").value.trim(),
+readable:slots.filter(s=>picks[s.id]).map(s=>label(s)+": "+(picks[s.id]==="yes"?"yes":"maybe")).join("; ")};
+try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+mineSent=true;store.set("pollSent","1");m.className="msg ok";m.textContent=t("saved");setTimeout(load,1500)}
+catch(err){m.textContent=t("err");$("copyMine").hidden=false}
+saving=false;texts();$("save").disabled=false});
+render();load();
+}
+</script>
+</body>
+</html>
